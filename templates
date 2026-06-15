@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Chatbot Inteligente</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="chat-container">
+    <h1>Chatbot Inteligente</h1>
+
+    <div id="chatbox"></div>
+
+    <input type="text" id="mensaje" placeholder="Escribe tu pregunta">
+
+    <button onclick="enviar()">Enviar</button>
+</div>
+
+<script>
+function enviar() {
+
+    let mensaje = document.getElementById("mensaje").value;
+
+    fetch("/chat", {
+        method: "POST",
+        headers: {
+            "Content-Type":"application/json"
+        },
+        body: JSON.stringify({
+            mensaje: mensaje
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+
+        document.getElementById("chatbox").innerHTML +=
+        "<p><b>Tú:</b> " + mensaje + "</p>";
+
+        document.getElementById("chatbox").innerHTML +=
+        "<p><b>Bot:</b> " + data.respuesta + "</p>";
+
+        document.getElementById("mensaje").value="";
+    });
+}
+</script>
+
+</body>
+</html>
